@@ -56,30 +56,14 @@ export const states = [
 export default function RepresentantsPageComponent() {
     states.sort((a, b) => a.label.localeCompare(b.label));
 
-    const representants = representantsData as { [key: string]: Representant[] };
+    const representants = representantsData as Representant[];
 
     const [selectedState, setSelectedState] = useState('all');
 
-    const getFilteredRepresentants = (): { representant: Representant; ufs: string[] }[] => {
-        const grouped = new Map<string, { representant: Representant; ufs: string[] }>();
-
-        const entries = selectedState === 'all'
-            ? Object.entries(representants)
-            : [[selectedState, representants[selectedState as keyof typeof representants] || []] as [string, Representant[]]];
-
-        for (const [uf, reps] of entries) {
-            for (const rep of reps) {
-                const existing = grouped.get(rep.nome);
-                if (existing) {
-                    existing.ufs.push(uf);
-                } else {
-                    grouped.set(rep.nome, { representant: rep, ufs: [uf] });
-                }
-            }
-        }
-
-        return Array.from(grouped.values());
-    };
+    const getFilteredRepresentants = (): Representant[] =>
+        selectedState === 'all'
+            ? representants
+            : representants.filter(rep => rep.ufs?.includes(selectedState));
 
     const filteredRepresentants = getFilteredRepresentants();
 
@@ -124,8 +108,8 @@ export default function RepresentantsPageComponent() {
                     </div>
                     <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full pt-10 gap-4'>
                         {filteredRepresentants.length > 0 ? (
-                            filteredRepresentants.map((item, index) => (
-                                <RepresentantsCard key={index} representant={item.representant} ufs={item.ufs} />
+                            filteredRepresentants.map((representant, index) => (
+                                <RepresentantsCard key={index} representant={representant} />
                             ))
                         ) : (
                             <p>Nenhum representante encontrado para este Estado.</p>
