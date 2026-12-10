@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import Masonry from 'react-masonry-css';
 import Lightbox from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
@@ -52,7 +52,7 @@ export function ImageGallery({ images, title = 'Galeria' }: ImageGalleryProps) {
             onClick={() => openLightbox(index)}
           >
             <div className="relative">
-              <Image
+              <SkeletonImage
                 src={image.path}
                 alt={`Imagem ${index + 1} da galeria`}
                 width={400}

@@ -1,46 +1,45 @@
 "use client";
 
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import Link from 'next/link';
 import { Product } from '@/shared/types/product-types';
+import { PRODUCT_LINE_SINGULAR_NAMES } from '@/shared/product-lines';
+
+const PLACEHOLDER_IMAGE = '/imgs/placeholder.png';
 
 interface ProductCardProps {
   product: Product;
 }
 
 export function getProductLineName(productLine: string, code: string): string {
-  const productLineNames: { [key: string]: string } = {
-    'VALVULAS_INJETORAS': 'Válvula Injetora',
-    'KITS_PARA_BICO_INJETOR': 'Kit para Bico Injetor',
-    'GUARNICOES': 'Guarnição',
-    'CONECTORES_E_TRAVAS': 'Conector/Trava',
-    'DELPHI': 'Válvula Injetora Delphi',
-    'OUTROS': 'Produto',
-  };
-
-  const name = productLineNames[productLine] || productLine;
+  const name = PRODUCT_LINE_SINGULAR_NAMES[productLine] || productLine;
   return `${name} ${code}`;
 }
 
 export function ProductCard({ product }: ProductCardProps) {
   const productName = getProductLineName(product.productLine, product.multpointCode);
-  const automakers = product.automakers.map(a => a.name).join(', ');
+  // Ids starting with "L_" are product line tags (Bosch, Delphi...), not vehicle makers
+  const automakers = product.automakers
+    .filter(a => !a.id.startsWith('L_'))
+    .map(a => a.name)
+    .join(', ');
 
   return (
     <Link href={`/produtos/${product.id}`} className="h-full">
       <div className="bg-white rounded-3xl border border-gray-200 overflow-hidden flex flex-col py-4 hover:cursor-pointer hover:border-gray-400 transition-all duration-300 h-full">
         {/* Imagem do Produto */}
         <div className="relative w-full h-54 flex items-center justify-center">
-          {product.images && product.images.length > 0 ? (
-            <Image
-              src={product.images[0].path}
-              alt={productName}
-              width={200}
-              height={200}
-              className="object-contain w-full h-full p-4"
-            />
-          ) : (
-            <div className="text-gray-400 text-sm">Sem imagem</div>
+          <SkeletonImage
+            src={product.images?.[0]?.path || PLACEHOLDER_IMAGE}
+            alt={productName}
+            width={200}
+            height={200}
+            className="object-contain w-full h-full p-4"
+          />
+          {product.isNew && (
+            <span className="absolute top-2 left-4 bg-red-amber-torque text-white text-xs font-semibold uppercase px-3 py-1 rounded-full">
+              Novo
+            </span>
           )}
         </div>
 

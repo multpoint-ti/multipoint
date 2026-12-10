@@ -1,6 +1,6 @@
 "use client";
 
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import Marquee from 'react-fast-marquee';
 
 const brands = [
@@ -28,7 +28,7 @@ export default function BrandsCarousel() {
             <Marquee speed={40} gradient={false} pauseOnHover>
                 {brands.map((brand) => (
                     <div key={brand.name} className="md:mx-8 flex items-center justify-center">
-                        <Image
+                        <SkeletonImage
                             src={brand.src}
                             alt={brand.name}
                             width={120}

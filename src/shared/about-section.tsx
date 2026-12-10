@@ -1,4 +1,5 @@
-import Image, { StaticImageData } from 'next/image';
+import { StaticImageData } from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import SectionTagName from '@/shared/section-tag-name';
 import { Button } from '@/shared/button';
 import { ArrowRightIcon } from 'lucide-react';
@@ -46,7 +47,7 @@ export default function AboutSection({
         <div className='flex flex-col items-center w-full max-w-7xl'>
             <div className={`flex flex-col items-center gap-2 md:gap-12 w-full ${variant === 'left' ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
                 <div className="md:w-1/2 mb-8 md:mb-0 flex flex-col items-center justify-center md:p-6">
-                    <Image
+                    <SkeletonImage
                         src={image}
                         alt={imageAlt}
                         className="object-cover rounded-xl aspect-square"

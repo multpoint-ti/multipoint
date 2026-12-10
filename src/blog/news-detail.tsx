@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import Link from 'next/link';
 import { News } from '@/shared/types/blog-types';
 import { Menu } from '@/shared/menu';
@@ -196,7 +196,7 @@ export default function NewsDetailComponent({ slug }: NewsDetailProps) {
             {/* Imagem Principal */}
             {news.imagePath && (
               <div className='w-full overflow-hidden'>
-                <Image
+                <SkeletonImage
                   src={news.imagePath}
                   alt={news.title}
                   width={1200}

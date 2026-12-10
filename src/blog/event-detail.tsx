@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import Link from 'next/link';
 import { Event } from '@/shared/types/event-types';
 import { Menu } from '@/shared/menu';
@@ -207,7 +207,7 @@ export default function EventDetailComponent({ slug }: EventDetailProps) {
             {/* Imagem Principal */}
             {event.imagePath && (
               <div className='relative w-full h-64 md:h-[500px] overflow-hidden'>
-                <Image
+                <SkeletonImage
                   src={event.imagePath}
                   alt={event.name}
                   fill

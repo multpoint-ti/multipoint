@@ -3,7 +3,7 @@
 import { Search, X } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import Link from 'next/link';
 
 interface SearchResult {
@@ -115,7 +115,7 @@ export function SearchBar() {
     >
       <div className="w-10 h-10 relative flex-shrink-0 bg-gray-100 rounded overflow-hidden">
         {result.imagePath ? (
-          <Image
+          <SkeletonImage
             src={result.imagePath}
             alt={result.title}
             fill

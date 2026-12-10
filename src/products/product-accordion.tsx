@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { ProductApplicationGroup } from '@/shared/types/product-types';
+import { formatCatalogYears } from '@/shared/product-lines';
 
 interface AccordionItemProps {
   title: string;
@@ -40,6 +42,9 @@ interface ProductAccordionProps {
   shortCode: string;
   details: string;
   vehiculesApplication: string[];
+  applications?: ProductApplicationGroup[];
+  applicationNote?: string;
+  description?: string;
 }
 
 export function ProductAccordion({
@@ -48,6 +53,9 @@ export function ProductAccordion({
   shortCode,
   details,
   vehiculesApplication,
+  applications = [],
+  applicationNote,
+  description,
 }: ProductAccordionProps) {
   return (
     <div className="flex flex-col gap-3">
@@ -58,16 +66,20 @@ export function ProductAccordion({
             <span className="">Código MultPoint: </span>
             <span className="">{multpointCode}</span>
           </div>
-          <div>
-            <span className="">Código Curto: </span>
-            <span className="">{shortCode}</span>
-          </div>
+          {shortCode && (
+            <div>
+              <span className="">Código Curto: </span>
+              <span className="">{shortCode}</span>
+            </div>
+          )}
           {automakerCode.length > 0 && (
             <div>
-              <span className="">Códigos das Montadoras: </span>
-              <span className="">
-                {automakerCode.join(' | ')}
-              </span>
+              <span className="">Códigos de Referência:</span>
+              <ul className="mt-1 space-y-1">
+                {automakerCode.map((code, index) => (
+                  <li key={index}>{code}</li>
+                ))}
+              </ul>
             </div>
           )}
         </div>
@@ -78,17 +90,49 @@ export function ProductAccordion({
         <p className="text-sm  whitespace-pre-line">{details}</p>
       </AccordionItem>
 
+      {/* Descrição (adaptadores, engates e travas) */}
+      {description && (
+        <AccordionItem title="Descrição">
+          <p className="text-sm whitespace-pre-line">{description}</p>
+        </AccordionItem>
+      )}
+
       {/* Aplicação por Veículo */}
       <AccordionItem title="Aplicação por Veículo">
-        {vehiculesApplication.length > 0 ? (
+        {applications.length > 0 ? (
+          <div className="flex flex-col gap-3">
+            {applications.map((group, groupIndex) => (
+              <div key={groupIndex}>
+                {group.automaker && (
+                  <p className="text-sm font-semibold uppercase mb-1">{group.automaker}</p>
+                )}
+                <ul className="space-y-1">
+                  {group.items.map((item, itemIndex) => (
+                    <li key={itemIndex} className="text-sm flex items-start">
+                      <span className="mr-2">-</span>
+                      <span>
+                        {item.model}
+                        {item.years && (
+                          <span className="text-gray-500"> ({formatCatalogYears(item.years)})</span>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ) : vehiculesApplication.length > 0 ? (
           <ul className="space-y-1">
             {vehiculesApplication.map((vehicle, index) => (
-              <li key={index} className="text-sm  flex items-start">
+              <li key={index} className="text-sm flex items-start">
                 <span className="mr-2">-</span>
                 {vehicle}
               </li>
             ))}
           </ul>
+        ) : applicationNote ? (
+          <p className="text-sm whitespace-pre-line">{applicationNote}</p>
         ) : (
           <p className="text-sm text-gray-500">Nenhuma aplicação específica cadastrada.</p>
         )}

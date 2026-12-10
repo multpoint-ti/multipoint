@@ -1,5 +1,10 @@
 "use client";
 
+import {
+  AUTOMAKER_FILTER_OPTIONS,
+  PRODUCT_LINE_FILTER_OPTIONS,
+} from '@/shared/product-lines';
+
 interface ProductsFiltersProps {
   onSearchChange: (search: string) => void;
   onProductLineChange: (line: string) => void;
@@ -57,16 +62,9 @@ export function ProductsFilters({
                 value={productLineValue}
               >
                 <option value="">Todas</option>
-                <option value="VALVULAS_INJETORAS|Magneti Marelli">Válvulas Injetoras - Magneti Marelli</option>
-                <option value="VALVULAS_INJETORAS|Magneti Marelli IPE">Válvulas Injetoras - Magneti Marelli IPE</option>
-                <option value="VALVULAS_INJETORAS|Bosch">Válvulas Injetoras - Bosch</option>
-                <option value="VALVULAS_INJETORAS|Delphi">Válvulas Injetoras - Delphi</option>
-                <option value="VALVULAS_INJETORAS|Arla">Válvulas Injetoras - Arla</option>
-                <option value="VALVULAS_INJETORAS|Motocicletas">Válvulas Injetoras - Motocicletas</option>
-                <option value="KITS_PARA_BICO_INJETOR">Kit&apos;s Reparo do Bico Injetor</option>
-                <option value="MALETA_ORING">Maleta de O-ring</option>
-                <option value="GUARNICOES">Guarnição da Flange do Módulo de Combustível</option>
-                <option value="CONECTORES_E_TRAVAS">Adaptadores, Engates Rápidos e Travas</option>
+                {PRODUCT_LINE_FILTER_OPTIONS.map(option => (
+                  <option key={option.value} value={option.value}>{option.label}</option>
+                ))}
               </select>
             </div>
 
@@ -79,23 +77,9 @@ export function ProductsFilters({
                 value={automakerValue}
               >
                 <option value="">Todas</option>
-                <option value="Audi">Audi</option>
-                <option value="BMW">BMW</option>
-                <option value="Chevrolet">Chevrolet</option>
-                <option value="Citroen">Citroën</option>
-                <option value="Fiat">Fiat</option>
-                <option value="Ford">Ford</option>
-                <option value="Harley-Davidson">Harley-Davidson</option>
-                <option value="Honda">Honda</option>
-                <option value="Hyundai">Hyundai</option>
-                <option value="Land Rover">Land Rover</option>
-                <option value="Mercedes-Benz">Mercedes-Benz</option>
-                <option value="Nissan">Nissan</option>
-                <option value="Peugeot">Peugeot</option>
-                <option value="Renault">Renault</option>
-                <option value="Scania">Scania</option>
-                <option value="Toyota">Toyota</option>
-                <option value="VolksWagen">Volkswagen</option>
+                {AUTOMAKER_FILTER_OPTIONS.map(automaker => (
+                  <option key={automaker} value={automaker}>{automaker}</option>
+                ))}
               </select>
             </div>
 
@@ -119,7 +103,7 @@ export function ProductsFilters({
                 value={yearValue}
               >
                 <option value="">Todos</option>
-                {Array.from({ length: 30 }, (_, i) => new Date().getFullYear() - i).map(year => (
+                {Array.from({ length: new Date().getFullYear() - 1985 + 1 }, (_, i) => new Date().getFullYear() - i).map(year => (
                   <option key={year} value={year}>{year}</option>
                 ))}
               </select>

@@ -1,16 +1,16 @@
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import Banner from '../../public/imgs/products/header.svg'
 import BannerMobile from '../../public/imgs/products/header-mobile.svg'
 
 export function ProductsBanner() {
   return (
     <div className="w-full">
-      <Image
+      <SkeletonImage
         src={Banner}
         alt="Banner Produtos"
         className="w-full h-auto hidden md:block"
       />
-      <Image
+      <SkeletonImage
         src={BannerMobile}
         alt="Banner Produtos"
         className="w-full h-auto block md:hidden"

@@ -1,7 +1,7 @@
 "use client";
 
 import { Download, ShoppingBasket } from 'lucide-react';
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import { Button } from '@/shared/button';
 import CarrouselHome1 from '../../public/imgs/carrousel-home/1.svg'
 import CarrouselHome2 from '../../public/imgs/carrousel-home/2.svg'
@@ -57,12 +57,12 @@ export function Carousel() {
         >
           {carouselImages.map((slide) => (
             <div key={slide.id} className="w-full flex-shrink-0 cursor-pointer" onClick={handleSlideClick}>
-              <Image
+              <SkeletonImage
                 src={slide.image}
                 alt={`Carousel Image ${slide.id}`}
                 className="w-full h-auto hidden md:block"
               />
-              <Image
+              <SkeletonImage
                 src={slide.imageMobile}
                 alt={`Carousel Image ${slide.id}`}
                 className="w-full h-auto block md:hidden"

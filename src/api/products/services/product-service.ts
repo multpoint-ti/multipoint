@@ -1,6 +1,20 @@
 import { productRepository } from '../repositories/product-repository';
 import { Product } from '@/shared/types/product-types';
 
+// Checks if a catalog year string ("2000-2005", "2008/...", ".../2006", "1999") covers the given year
+function yearMatches(yearText: string, year: number): boolean {
+  const from = yearText.match(/^(\d{4})\/\.\.\.$/);
+  if (from) return year >= Number(from[1]);
+
+  const until = yearText.match(/^\.\.\.\/(\d{4})$/);
+  if (until) return year <= Number(until[1]);
+
+  const range = yearText.match(/^(\d{4})-(\d{4})$/);
+  if (range) return year >= Number(range[1]) && year <= Number(range[2]);
+
+  return yearText === String(year);
+}
+
 interface ProductFilters {
   search?: string;
   productLine?: string;
@@ -45,7 +59,10 @@ export const productService = {
 
       // Filtro por ano
       if (filters.year) {
-        products = products.filter(product => product.years.includes(filters.year!));
+        const selectedYear = Number(filters.year);
+        products = products.filter(product =>
+          product.years.some(yearText => yearMatches(yearText, selectedYear))
+        );
       }
 
       // Ordenação

@@ -18,4 +18,17 @@ export type Product = {
   createdAt: string;
   updatedAt: string;
   categories: string[];
+  applications?: ProductApplicationGroup[];
+  applicationNote?: string;
+  description?: string;
+  catalogPage?: number | null;
+  isNew?: boolean;
 }
+
+export type ProductApplicationGroup = {
+  automaker: string;
+  items: {
+    model: string;
+    years: string;
+  }[];
+};

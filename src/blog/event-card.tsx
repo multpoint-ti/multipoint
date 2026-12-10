@@ -1,6 +1,6 @@
 "use client";
 
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import Link from 'next/link';
 import { EventListItem } from '@/shared/types/event-types';
 import SectionTagName from '@/shared/section-tag-name';
@@ -35,7 +35,7 @@ export function EventCard({ event }: EventCardProps) {
         {/* Imagem do Evento */}
         <div className="relative w-full h-68 flex-shrink-0 rounded-lg">
           {event.imagePath ? (
-            <Image
+            <SkeletonImage
               src={event.imagePath}
               alt={event.name}
               fill

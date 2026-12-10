@@ -1,6 +1,6 @@
 "use client";
 
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import Link from 'next/link';
 import { NewsListItem } from '@/shared/types/blog-types';
 import SectionTagName from '@/shared/section-tag-name';
@@ -33,7 +33,7 @@ export function BlogCard({ news }: BlogCardProps) {
         {/* Imagem do Post */}
         <div className="relative w-full h-64 rounded-xl bg-gray-200 flex-shrink-0">
           {news.imagePath ? (
-            <Image
+            <SkeletonImage
               src={news.imagePath}
               alt={news.title}
               fill

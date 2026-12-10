@@ -1,7 +1,7 @@
 "use client";
 
 import useEmblaCarousel from 'embla-carousel-react';
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import SectionTagName from '@/shared/section-tag-name';
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
@@ -18,14 +18,14 @@ const productCards: ProductCardData[] = [
     {
         id: 1,
         line: 'Válvulas Injetoras',
-        subtitle: 'Magneti Marelli',
+        subtitle: 'Marelli IWP',
         href: '/produtos?productLine=VALVULAS_INJETORAS&automaker=Magneti%20Marelli',
         image: '/imgs/uploads/2023/02/mp001.jpg',
     },
     {
         id: 2,
         line: 'Válvulas Injetoras',
-        subtitle: 'Magneti Marelli IPE',
+        subtitle: 'Marelli IPE',
         href: '/produtos?productLine=VALVULAS_INJETORAS&automaker=Magneti%20Marelli%20IPE',
         image: '/imgs/mpe009.jpg',
     },
@@ -46,40 +46,33 @@ const productCards: ProductCardData[] = [
     {
         id: 5,
         line: 'Válvulas Injetoras',
-        subtitle: 'Arla',
+        subtitle: 'Sistema ARLA',
         href: '/produtos?productLine=VALVULAS_INJETORAS&automaker=Arla',
         image: '/imgs/uploads/2023/02/mp032.jpg',
     },
     {
         id: 6,
         line: 'Válvulas Injetoras',
-        subtitle: 'Motocicletas',
+        subtitle: 'Marelli Motos',
         href: '/produtos?productLine=VALVULAS_INJETORAS&automaker=Motocicletas',
         image: '/imgs/uploads/2023/02/mp063.jpg',
     },
     {
         id: 7,
-        line: "Kit's Reparo do Bico Injetor",
+        line: "Kit's para Reparos de Válvulas Injetoras",
         subtitle: '',
         href: '/produtos?productLine=KITS_PARA_BICO_INJETOR',
         image: '/imgs/uploads/2023/02/mp1001-170.jpg',
     },
     {
         id: 8,
-        line: 'Maleta de O-ring',
-        subtitle: '',
-        href: '/produtos?productLine=MALETA_ORING',
-        image: '/imgs/uploads/2023/02/mp1050.jpg',
-    },
-    {
-        id: 9,
-        line: 'Guarnição da Flange do Módulo de Combustível',
+        line: 'Guarnições da Flange do Módulo de Combustível',
         subtitle: '',
         href: '/produtos?productLine=GUARNICOES',
         image: '/imgs/uploads/2023/02/mp2001.jpg',
     },
     {
-        id: 10,
+        id: 9,
         line: 'Adaptadores, Engates Rápidos e Travas',
         subtitle: '',
         href: '/produtos?productLine=CONECTORES_E_TRAVAS',
@@ -152,7 +145,7 @@ const ProductsLineCarousel = () => {
                                         </div>
                                     </div>
                                     <div className="relative">
-                                        <Image
+                                        <SkeletonImage
                                             src={card.image}
                                             alt={card.subtitle ? `${card.line} - ${card.subtitle}` : card.line}
                                             width={300}

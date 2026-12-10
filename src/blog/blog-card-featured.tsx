@@ -1,6 +1,6 @@
 "use client";
 
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import Link from 'next/link';
 import { NewsListItem } from '@/shared/types/blog-types';
 import SectionTagName from '@/shared/section-tag-name';
@@ -17,7 +17,7 @@ export function BlogCardFeatured({ news, size = 'large' }: BlogCardFeaturedProps
     <Link href={`/blog/${news.slug}`} className="block h-full group">
       <div className="w-full overflow-hidden rounded-xl">
         {news.imagePath ? (
-          <Image
+          <SkeletonImage
             src={news.imagePath}
             alt={news.title}
             width={800}

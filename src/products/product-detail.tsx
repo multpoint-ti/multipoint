@@ -9,6 +9,7 @@ import { Breadcrumb } from '@/shared/breadcrumb';
 import { ImageViewer } from './image-viewer';
 import { ProductAccordion } from './product-accordion';
 import { getProductLineName } from './product-card';
+import { PRODUCT_LINE_LABELS } from '@/shared/product-lines';
 import { Button } from '@/shared/button';
 import { ArrowRight, Download, Info } from 'lucide-react';
 import { ProductDetailSkeleton } from './product-detail-skeleton';
@@ -83,15 +84,7 @@ export default function ProductDetailComponent({ productId }: ProductDetailProps
   }
 
   const productName = getProductLineName(product.productLine, product.multpointCode);
-  const productLineLabels: { [key: string]: string } = {
-    'VALVULAS_INJETORAS': 'Válvulas Injetoras',
-    'KITS_PARA_BICO_INJETOR': 'Kits para Bico Injetor',
-    'GUARNICOES': 'Guarnições',
-    'CONECTORES_E_TRAVAS': 'Conectores e Travas',
-    'DELPHI': 'Delphi',
-    'OUTROS': 'Outros',
-  };
-  const productLineLabel = productLineLabels[product.productLine] || product.productLine;
+  const productLineLabel = PRODUCT_LINE_LABELS[product.productLine] || product.productLine;
 
   return (
     <div className='flex flex-col items-center w-full'>
@@ -125,6 +118,11 @@ export default function ProductDetailComponent({ productId }: ProductDetailProps
                 <h1 className='text-3xl md:text-5xl font-medium uppercase'>
                   {productName}
                 </h1>
+                {product.isNew && (
+                  <span className='inline-block mt-3 bg-red-amber-torque text-white text-xs font-semibold uppercase px-3 py-1 rounded-full'>
+                    Novo
+                  </span>
+                )}
               </div>
 
               {/* Accordions */}
@@ -134,6 +132,9 @@ export default function ProductDetailComponent({ productId }: ProductDetailProps
                 shortCode={product.shortCode}
                 details={product.details}
                 vehiculesApplication={product.vehiculesApplication}
+                applications={product.applications}
+                applicationNote={product.applicationNote}
+                description={product.description}
               />
 
               {/* Botões */}

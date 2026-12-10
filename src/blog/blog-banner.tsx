@@ -1,6 +1,6 @@
 "use client";
 
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import CarrouselHome1 from '../../public/imgs/carrousel-home/1.svg'
 import CarrouselHome1Mobile from '../../public/imgs/carrousel-home/1-mobile.svg'
 
@@ -8,12 +8,12 @@ export function BlogBanner() {
   return (
     <div className="overflow-hidden flex flex-col items-center w-full">
       <div className="w-full relative items-center">
-        <Image
+        <SkeletonImage
           src={CarrouselHome1}
           alt="Banner Blog"
           className="w-full hidden md:flex h-[350px] object-cover"
         />
-        <Image
+        <SkeletonImage
           src={CarrouselHome1Mobile}
           alt="Banner Blog"
           className="w-full flex md:hidden"

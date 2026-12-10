@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import Link from 'next/link';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
@@ -43,7 +43,7 @@ function CategoryCard({ item }: { item: CategoryItem }) {
       >
         {/* Image container */}
         <div className="relative h-80 md:h-[400px] xl:h-[600px] overflow-hidden">
-          <Image
+          <SkeletonImage
             src={item.image}
             alt={item.title}
             fill

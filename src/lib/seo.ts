@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { Product } from '@/shared/types/product-types';
 import { News } from '@/shared/types/blog-types';
 import { Event } from '@/shared/types/event-types';
+import { PRODUCT_LINE_LABELS } from '@/shared/product-lines';
 
 // Configuração base do site
 export const siteConfig = {
@@ -76,15 +77,7 @@ export const baseMetadata: Metadata = {
 
 // Função para formatar linha de produto
 function formatProductLine(productLine: string): string {
-  const lineNames: Record<string, string> = {
-    'VALVULAS_INJETORAS': 'Válvulas Injetoras',
-    'KITS_PARA_BICO_INJETOR': 'Kits para Bico Injetor',
-    'GUARNICOES': 'Guarnições',
-    'CONECTORES_E_TRAVAS': 'Conectores e Travas',
-    'DELPHI': 'Delphi',
-    'OUTROS': 'Outros',
-  };
-  return lineNames[productLine] || productLine;
+  return PRODUCT_LINE_LABELS[productLine] || productLine;
 }
 
 // Gerar metadata para produto

@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import Link from 'next/link';
 import { Facebook, Instagram } from 'lucide-react';
 import { Button } from '@/shared/button';
@@ -10,7 +10,7 @@ import SocialMediaMobile from '../../public/imgs/socialMedia-mobile.svg';
 export function CtaBanner() {
   return (
     <section className="w-full flex flex-col md:flex-row mt-6 lg:mt-26 md:max-h-96">
-      <Image
+      <SkeletonImage
         src={SocialMediaMobile}
         alt="Redes Sociais"
         className="w-full h-auto block md:hidden"
@@ -43,7 +43,7 @@ export function CtaBanner() {
       {/* Right side - bg extends full width */}
       <div className="bg-blue-ignition md:w-1/2 flex justify-start">
         <div className="w-full max-w-[640px] flex items-center justify-center md:justify-start">
-          <Image
+          <SkeletonImage
             src={SocialMedia}
             alt="Redes Sociais"
             className="w-auto h-full hidden md:block"

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import { useState } from 'react';
 
 interface ImageViewerProps {
@@ -16,8 +16,14 @@ export function ImageViewer({ images, alt }: ImageViewerProps) {
 
   if (!images || images.length === 0) {
     return (
-      <div className="w-full aspect-square border border-gray-200 rounded-lg flex items-center justify-center">
-        <span className="text-gray-400">Sem imagem disponível</span>
+      <div className="w-full aspect-square border border-gray-200 rounded-lg overflow-hidden">
+        <SkeletonImage
+          src="/imgs/placeholder.png"
+          alt={alt}
+          width={600}
+          height={600}
+          className="object-contain w-full h-full"
+        />
       </div>
     );
   }
@@ -36,7 +42,7 @@ export function ImageViewer({ images, alt }: ImageViewerProps) {
                 : 'border-gray-200 hover:border-gray-300'
             }`}
           >
-            <Image
+            <SkeletonImage
               src={image.path}
               alt={`${alt} - miniatura ${index + 1}`}
               width={80}
@@ -49,7 +55,7 @@ export function ImageViewer({ images, alt }: ImageViewerProps) {
 
       {/* Imagem Principal - Acima no mobile, Lado Direito no desktop */}
       <div className="flex-1 aspect-square rounded-lg border border-gray-200 flex items-center justify-center p-4 md:p-8">
-        <Image
+        <SkeletonImage
           src={images[selectedIndex].path}
           alt={alt}
           width={600}

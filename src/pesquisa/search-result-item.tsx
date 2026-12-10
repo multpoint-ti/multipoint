@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import Link from 'next/link';
 import { ArrowRight, Search } from 'lucide-react';
 
@@ -64,7 +64,7 @@ export function SearchResultItem({ result }: SearchResultItemProps) {
         <Link href={detailLink} className="flex-shrink-0">
           <div className="w-24 h-24 relative bg-gray-100 rounded-lg overflow-hidden hover:opacity-80 transition-opacity">
             {result.imagePath ? (
-              <Image
+              <SkeletonImage
                 src={result.imagePath}
                 alt={result.title}
                 fill

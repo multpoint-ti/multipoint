@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import { Download } from 'lucide-react';
 import { Button } from '@/shared/button';
 
@@ -21,7 +21,7 @@ export function CatalogSection() {
           {/* Image container - extends above the div */}
           <div className="relative w-full lg:w-1/2 flex justify-center">
             <div className="relative -mt-16 lg:-mt-20 w-64 h-80 lg:w-80 lg:h-96 ml-0 lg:ml-12">
-              <Image
+              <SkeletonImage
                 src="/imgs/phone-catalog.png"
                 alt="Catálogo MultPoint"
                 fill

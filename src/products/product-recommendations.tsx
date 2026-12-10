@@ -2,7 +2,7 @@
 
 import useEmblaCarousel from 'embla-carousel-react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import Image from 'next/image';
+import SkeletonImage from '@/shared/skeleton-image';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { Product } from '@/shared/types/product-types';
@@ -97,7 +97,7 @@ export function ProductRecommendations({ currentProductId, productLine }: Produc
                         >
                             {/* Product Image */}
                             <div className="rounded-lg p-4 aspect-square flex items-center justify-center">
-                                <Image
+                                <SkeletonImage
                                     src={product.images[0]?.path || '/imgs/placeholder.png'}
                                     alt={product.multpointCode}
                                     width={200}
