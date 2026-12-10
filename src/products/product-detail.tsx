@@ -15,6 +15,7 @@ import { ArrowRight, Download, Info } from 'lucide-react';
 import { ProductDetailSkeleton } from './product-detail-skeleton';
 import { ProductRecommendations } from './product-recommendations';
 import Link from 'next/link';
+import institutional from '@/data/institutional.json';
 
 const handleDownloadCatalog = () => {
   const link = document.createElement('a');
@@ -163,16 +164,9 @@ export default function ProductDetailComponent({ productId }: ProductDetailProps
               <h2 className='text-xl font-medium uppercase'>MAIS INFORMAÇÕES</h2>
             </div>
             <div className='space-y-4 px-8'>
-              <p>
-                Cada válvula injetora que fabricamos passa por um rigoroso processo de controle
-                de qualidade, desde a seleção de matérias-primas até a finalização do produto;
-                garantindo que cada etapa seja realizada com precisão e atenção aos detalhes.
-              </p>
-              <p>
-                Investimos em tecnologia de ponta e na capacitação contínua de nossa equipe,
-                assegurando que nossos produtos sejam não apenas eficientes, mas também
-                duráveis e confiáveis.
-              </p>
+              {institutional.quality.paragraphs.slice(0, 2).map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
             </div>
           </div>
 

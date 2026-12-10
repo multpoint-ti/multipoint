@@ -1,0 +1,46 @@
+{
+  "about": {
+    "title": "Sobre a MultPoint",
+    "paragraphs": [
+      "A MultPoint é uma indústria brasileira especializada no desenvolvimento e na fabricação de válvulas injetoras e componentes para sistemas de injeção eletrônica automotiva.",
+      "Localizada em Registro, no estado de São Paulo, a empresa reúne experiência, conhecimento técnico, tecnologia e controle de processos para desenvolver produtos confiáveis e alinhados às exigências do mercado automotivo.",
+      "Nossa atuação é orientada pela busca constante por qualidade, precisão, desempenho e confiabilidade. Investimos continuamente no aprimoramento dos processos produtivos, no desenvolvimento de novos produtos e na evolução de nossas soluções, com o objetivo de atender cada vez melhor nossos clientes e parceiros.",
+      "Mais do que fabricar componentes, buscamos construir uma marca brasileira reconhecida pela capacidade de desenvolver, produzir e entregar soluções para o sistema de injeção eletrônica."
+    ]
+  },
+  "values": {
+    "title": "Nossos Valores",
+    "paragraphs": [
+      "Na MultPoint, acreditamos que uma indústria sólida é construída com ética, responsabilidade, transparência, respeito e compromisso com a qualidade.",
+      "Valorizamos nossos clientes, colaboradores, fornecedores e parceiros, promovendo relações duradouras e uma cultura baseada em melhoria contínua, inovação e excelência operacional.",
+      "Trabalhamos para evoluir todos os dias, transformando conhecimento, experiência e tecnologia em produtos cada vez mais confiáveis."
+    ]
+  },
+  "quality": {
+    "title": "Qualidade no Processo de Fabricação",
+    "paragraphs": [
+      "A qualidade faz parte de todas as etapas do processo produtivo da MultPoint.",
+      "Desde a seleção e preparação dos componentes até a montagem, equalização, inspeção e testes finais, cada válvula injetora passa por processos controlados e critérios técnicos definidos para garantir consistência e confiabilidade ao produto final.",
+      "Nossos processos são conduzidos com atenção aos detalhes, precisão e padronização, buscando assegurar o correto funcionamento, a durabilidade e o desempenho de cada produto.",
+      "Investimos continuamente em tecnologia, equipamentos, processos de fabricação, controle de qualidade e capacitação da equipe, fortalecendo o padrão dos produtos MultPoint e ampliando nossa capacidade de desenvolvimento industrial."
+    ]
+  },
+  "development": {
+    "title": "Desenvolvimento e Inovação",
+    "paragraphs": [
+      "A evolução do mercado automotivo exige desenvolvimento constante.",
+      "Por isso, a MultPoint mantém seu foco na pesquisa de novas aplicações, desenvolvimento de produtos, aprimoramento de componentes e evolução dos processos de fabricação.",
+      "Buscamos transformar necessidades do mercado em soluções, ampliando continuamente nosso portfólio e nossa capacidade de atender diferentes sistemas e aplicações automotivas."
+    ]
+  },
+  "support": {
+    "title": "Suporte ao Cliente",
+    "paragraphs": [
+      "Na MultPoint, o relacionamento com o cliente também faz parte da qualidade.",
+      "Nossa equipe oferece suporte desde a identificação da aplicação e escolha do produto até o atendimento pós-venda, disponibilizando informações técnicas e orientações para auxiliar nossos clientes sempre que necessário.",
+      "Buscamos oferecer um atendimento próximo, ágil e eficiente, fortalecendo relações de confiança e parceria."
+    ]
+  },
+  "slogan": "Tecnologia, precisão e confiança em sistemas de injeção automotiva.",
+  "coverTagline": "Precisão que move o seu motor"
+}

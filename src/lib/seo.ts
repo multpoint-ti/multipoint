@@ -7,7 +7,7 @@ import { PRODUCT_LINE_LABELS } from '@/shared/product-lines';
 // Configuração base do site
 export const siteConfig = {
   name: 'MultPoint Indústria',
-  description: 'Referência nacional na fabricação de válvulas injetoras para reposição automotiva. Empresa 100% brasileira com performance equiparada à original.',
+  description: 'Indústria brasileira especializada no desenvolvimento e na fabricação de válvulas injetoras e componentes para sistemas de injeção eletrônica automotiva.',
   url: 'https://multpoint.com',
   ogImage: '/imgs/og-image.jpg',
   locale: 'pt_BR',

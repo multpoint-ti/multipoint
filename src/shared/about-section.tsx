@@ -29,7 +29,7 @@ interface AboutSectionProps {
     imageAlt?: string;
     tagName: string;
     title: ReactNode;
-    description: string;
+    description: string | string[];
     variant?: 'left' | 'right';
     hideExtras?: boolean;
 }
@@ -58,9 +58,11 @@ export default function AboutSection({
                     <h1 className="text-3xl md:text-5xl font-medium text-center md:text-start max-w-3xl leading-tight">
                         {title}
                     </h1>
-                    <p className="text-base md:text-lg text-justify">
-                        {description}
-                    </p>
+                    {(Array.isArray(description) ? description : [description]).map((paragraph, index) => (
+                        <p key={index} className="text-base md:text-lg text-justify">
+                            {paragraph}
+                        </p>
+                    ))}
                     {!hideExtras && (
                         <>
                             <div className='hidden md:block'>

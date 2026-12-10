@@ -5,6 +5,7 @@ import ValueAboutImag1 from '../../public/imgs/about/value-about-1.svg';
 import ValueAboutImag2 from '../../public/imgs/about/value-about-2.svg';
 import ValueAboutImag3 from '../../public/imgs/about/value-about-3.svg';
 import SectionTagName from './section-tag-name';
+import institutional from '@/data/institutional.json';
 import { useCallback, useEffect, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 
@@ -12,20 +13,20 @@ const valuesAboutItems = [
     {
         id: 1,
         image: ValueAboutImag1,
-        title: 'Transparência e Confiança',
-        description: 'Acreditamos que integridade e transparência são fundamentais. Valorizamos a ética em todas as nossas relações com clientes, fornecedores e colaboradores, fortalecendo parcerias duradouras.',
+        title: 'Ética e Responsabilidade',
+        description: institutional.values.paragraphs[0],
     },
     {
         id: 2,
         image: ValueAboutImag2,
-        title: 'Precisão e Qualidade',
-        description: 'Cada válvula injetora passa por rigoroso controle de qualidade, desde a seleção de matérias-primas até a finalização, garantindo produtos com performance equiparada à original.',
+        title: 'Relações Duradouras',
+        description: institutional.values.paragraphs[1],
     },
     {
         id: 3,
         image: ValueAboutImag3,
-        title: 'Inovação e Evolução Contínua',
-        description: 'Investimos em tecnologia de ponta e na capacitação contínua da nossa equipe, assegurando produtos eficientes, duráveis e confiáveis para o mercado automotivo.',
+        title: 'Evolução Contínua',
+        description: institutional.values.paragraphs[2],
     },
 ]
 
@@ -57,7 +58,7 @@ const ValuesSectionAbout = () => {
             {/** For large screens */}
             <div className='flex flex-col items-center gap-4 md:gap-16'>
                 <div className='flex flex-col items-center gap-4'>
-                    <SectionTagName text='Nossos Valores' />
+                    <SectionTagName text={institutional.values.title} />
                     <h1 className="text-3xl font-medium text-center md:text-start max-w-3xl leading-tight">
                         Mais do que peças. <span className="text-blue-ignition font-bold">Entregamos Valor.</span>
                     </h1>
